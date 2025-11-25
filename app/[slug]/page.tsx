@@ -68,7 +68,7 @@ function markdownToHtml(markdown: string) {
   
   // Списки
   html = html.replace(/^\- (.*$)/gim, '<li>$1</li>');
-  html = html.replace(/(<li>.*<\/li>)/gis, '<ul>$1</ul>');
+  html = html.replace(/(<li>[\s\S]*?<\/li>)/gi, '<ul>$1</ul>');
   
   // Параграфы
   html = html.split('\n\n').map(paragraph => {
